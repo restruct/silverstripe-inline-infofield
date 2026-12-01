@@ -30,7 +30,6 @@ namespace Restruct\InfoField {
                 if ( $properties )
                     $obj = $obj->customise($properties);
 
-//                return $obj->forTemplate();
                 $content = $obj->forTemplate();
             }
 

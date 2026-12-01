@@ -54,22 +54,3 @@
 		});
 	});
 })(jQuery);
-
-////(function($) {
-//	$('.helpFieldSeed').livequery(function() {
-//
-//
-//		$('#'+targetID+'_HelpFieldButton').click(function() {
-//			var box = $('#'+targetID+'_HelpField');
-//			if (box.hasClass('open')) {
-//				box.removeClass('open');
-//				$(this).removeClass('open').blur();
-//			} else {
-//				box.addClass('open');
-//				$(this).addClass('open').blur();
-//			}
-//			return false;
-//		});
-//
-//	});
-//})(jQuery);
