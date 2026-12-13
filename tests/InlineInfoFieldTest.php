@@ -28,7 +28,7 @@ class InlineInfoFieldTest extends SapphireTest
         $field = InlineInfoField::create('MenuTitle', 'Shown in the menu');
 
         $this->assertSame(
-            '<span class="message info small inline-info" data-target="MenuTitle"><span>Shown in the menu</span></span>',
+            '<span class="infofield message info small inline-info" data-target="MenuTitle"><span>Shown in the menu</span></span>',
             $field->FieldHolder()
         );
     }

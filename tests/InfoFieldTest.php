@@ -18,7 +18,7 @@ class InfoFieldTest extends SapphireTest
     {
         $field = InfoField::create('Help', 'Some help');
 
-        $this->assertSame('<div class="message info ">Some help</div>', $field->FieldHolder());
+        $this->assertSame('<div class="infofield message info ">Some help</div>', $field->FieldHolder());
     }
 
     public function testContentIsHtmlAndIsNotEscaped()
@@ -38,7 +38,7 @@ class InfoFieldTest extends SapphireTest
         $field->addExtraClass('warning');
         $field->addExtraClass('wide');
 
-        $this->assertSame('<div class="message info warning wide">Some help</div>', $field->FieldHolder());
+        $this->assertSame('<div class="infofield message info warning wide">Some help</div>', $field->FieldHolder());
     }
 
     public function testFieldRendersTheSameAsFieldHolder()
@@ -59,7 +59,7 @@ class InfoFieldTest extends SapphireTest
         $field = InfoField::create('Help', DBField::create_field('HTMLFragment', '<i>rendered</i>'));
         $field->addExtraClass('warning');
 
-        $this->assertSame('<div class="message info warning"><i>rendered</i></div>', $field->FieldHolder());
+        $this->assertSame('<div class="infofield message info warning"><i>rendered</i></div>', $field->FieldHolder());
     }
 
     /**
@@ -70,7 +70,7 @@ class InfoFieldTest extends SapphireTest
     {
         $field = InfoField::create('Help', new RenderableContentStub());
 
-        $this->assertSame('<div class="message info "><i>rendered</i></div>', $field->FieldHolder());
+        $this->assertSame('<div class="infofield message info "><i>rendered</i></div>', $field->FieldHolder());
     }
 
     public function testFieldHolderPropertiesCustomiseObjectContent()
@@ -79,7 +79,7 @@ class InfoFieldTest extends SapphireTest
         $field = InfoField::create('Help', new RenderableContentStub());
 
         $this->assertSame(
-            '<div class="message info "><i>rendered Tone=calm</i></div>',
+            '<div class="infofield message info "><i>rendered Tone=calm</i></div>',
             $field->FieldHolder(['Tone' => 'calm'])
         );
     }
@@ -90,13 +90,13 @@ class InfoFieldTest extends SapphireTest
         $field = InfoField::create('Help', 'Some help')->performReadonlyTransformation();
 
         $this->assertInstanceOf(InfoField::class, $field);
-        $this->assertSame('<div class="message info ">Some help</div>', $field->FieldHolder());
+        $this->assertSame('<div class="infofield message info ">Some help</div>', $field->FieldHolder());
     }
 
     public function testRendersInsideAForm()
     {
         $form = Form::create(null, 'TestForm', FieldList::create(InfoField::create('Help', 'Help in a form')), FieldList::create());
 
-        $this->assertStringContainsString('<div class="message info ">Help in a form</div>', (string) $form->forTemplate());
+        $this->assertStringContainsString('<div class="infofield message info ">Help in a form</div>', (string) $form->forTemplate());
     }
 }
