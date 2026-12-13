@@ -29,6 +29,19 @@ test('InfoField renders its HTML in a styled info box, for string and object con
     await expect(objectBox.locator('i.iib-italic')).toHaveText('Rendered');
 });
 
+test('the stylesheet leaves .message.info boxes that are not the module\'s alone (#4)', async ({ page }) => {
+    const form = await openFixturePage(page);
+    const foreign = form.locator('p.message.info.iib-foreign');
+    await expect(foreign).toHaveCount(1);
+    const style = await foreign.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { image: cs.backgroundImage, colour: cs.backgroundColor, paddingLeft: cs.paddingLeft };
+    });
+    expect(style.image).not.toContain('info-icon.png');
+    expect(style.colour).not.toBe('rgb(238, 254, 243)');
+    expect(style.paddingLeft).not.toBe('30px');
+});
+
 test('InlineInfoField\'s icon is moved into the label of the field it names, its text hidden', async ({ page }) => {
     const form = await openFixturePage(page);
 
