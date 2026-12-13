@@ -62,10 +62,10 @@ class CmsRenderTest extends FunctionalTest
 
         # The two fields
         $this->assertStringContainsString(
-            '<span class="message info small inline-info" data-target="Title"><span>Inline help for the title</span></span>',
+            '<span class="infofield message info small inline-info" data-target="Title"><span>Inline help for the title</span></span>',
             $body
         );
-        $this->assertStringContainsString('<div class="message info ">Boxed help text</div>', $body);
+        $this->assertStringContainsString('<div class="infofield message info ">Boxed help text</div>', $body);
 
         # What InlineInfoField.js looks the target label up by
         $this->assertMatchesRegularExpression('#<div id="Form_EditForm_Title_Holder"[^>]*>\s*<label#', $body);

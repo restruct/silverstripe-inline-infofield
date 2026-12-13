@@ -7,6 +7,7 @@ use Restruct\InfoField\InlineInfoField;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
+use SilverStripe\Forms\LiteralField;
 use SilverStripe\ORM\FieldType\DBField;
 
 /**
@@ -51,6 +52,12 @@ class IiBPage extends SiteTree
             'Root.Main',
             InfoField::create('ObjectInfo', DBField::create_field('HTMLFragment', '<i class="iib-italic">Rendered</i> content'))
                 ->addExtraClass('iib-object')
+        );
+        # A message that is not this module's (core and other modules render the same .message.info
+        # markup): the module's stylesheet must leave it alone (#4).
+        $fields->addFieldToTab(
+            'Root.Main',
+            LiteralField::create('ForeignInfo', '<p class="message info iib-foreign">Not an InfoField</p>')
         );
         $fields->push(InlineInfoField::create('Title', 'Keep titles <em>short</em>: they are also used in the menu.'));
         $fields->addFieldToTab('Root.Main', InlineInfoField::create('MenuTitle', 'Shown in the navigation.'));

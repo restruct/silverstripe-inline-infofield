@@ -1,5 +1,6 @@
-/* for InfoField */
-.message.info {
+/* for InfoField. Every .message selector carries the module class .infofield, which both fields
+   render, so info messages from core and other modules keep their own styling (#4). */
+.infofield.message.info {
     background-image: url('../../images/info-icon.png');
     background-repeat: no-repeat;
     background-position: 7px 7px;
@@ -12,15 +13,15 @@
     margin: 10px 0 !important;
 }
 
-h2 + .message.info {
+h2 + .infofield.message.info {
     margin-top: -10px !important;
 }
 
-.message.info:first-child {
+.infofield.message.info:first-child {
     margin-top: 0 !important;
 }
 
-.message.info.margin-left {
+.infofield.message.info.margin-left {
     margin: 4px 0 4px 184px !important;
     max-width: 473px;
 }
@@ -30,7 +31,7 @@ label.has-inline-infofield {
     min-height: 30px;
 }
 
-.message.info.small.inline-info {
+.infofield.message.info.small.inline-info {
     position: absolute;
     min-height: 26px;
     margin-left: 0 !important;
@@ -48,7 +49,7 @@ label.has-inline-infofield {
         min-height: 26px;
     }
 
-    .message.info.small.inline-info {
+    .infofield.message.info.small.inline-info {
         position: relative;
         margin-bottom: 0 !important;
         line-height: 1;
@@ -56,16 +57,16 @@ label.has-inline-infofield {
     }
 }
 
-.message.inline-info span {
+.infofield.message.inline-info span {
     display: none;
     padding: 2px 10px 2px 2px;
 }
 
-.message.inline-info.show span {
+.infofield.message.inline-info.show span {
     display: block;
 }
 
-.message.inline-info.show {
+.infofield.message.inline-info.show {
     -moz-box-shadow: 0px 0px 10px 0px #ccc;
     -webkit-box-shadow: 0px 0px 10px 0px #ccc;
     box-shadow: 0px 0px 10px 0px #ccc;

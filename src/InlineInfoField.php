@@ -31,7 +31,8 @@ namespace Restruct\InfoField {
         {
             # The target is a field name, but it lands in an HTML attribute: escape it so a quote
             # cannot break out of data-target. The content is HTML by contract and stays raw.
-            return '<span class="message info small inline-info" data-target="' . Convert::raw2att($this->targetField) .
+            # infofield: the module class the stylesheet is scoped to (#4)
+            return '<span class="infofield message info small inline-info" data-target="' . Convert::raw2att($this->targetField) .
                 '"><span>' . $this->content . '</span></span>';
         }
 

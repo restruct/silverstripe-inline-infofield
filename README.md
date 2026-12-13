@@ -64,7 +64,7 @@ $fields->addFieldToTab(
 * **`InfoField::create($name, $content)`** - `$name` is only an identifier (the field holds no
   data); `$content` is a string of HTML, or an object such as a `DBHTMLText` from
   `DBField::create_field()` or `renderWith()`.
-* Renders `<div class="message info ...">$content</div>`. Classes added with `addExtraClass()` are
+* Renders `<div class="infofield message info ...">$content</div>`. Classes added with `addExtraClass()` are
   appended to the box.
 * **The content is output as HTML, unescaped.** Escape any user-supplied text yourself, for example
   with `Convert::raw2xml()`.
@@ -86,7 +86,7 @@ $fields->push(InlineInfoField::create('Title', 'Keep titles short: they are also
 * The field's own name is `<targetField>_InlineInfoField`, so use that name to remove or move it.
 * Where you add it to the field list does not matter much: in the CMS its script moves the icon into
   the target field's label as soon as the form loads.
-* It renders `<span class="message info small inline-info" data-target="<targetField>">`, with the
+* It renders `<span class="infofield message info small inline-info" data-target="<targetField>">`, with the
   help text in an inner `<span>` that the script shows on hover (or toggles on tap on a touch
   device).
 
@@ -113,8 +113,10 @@ Both are published by Composer from the directories listed under `extra.expose` 
 `composer.json`. On the front end nothing is loaded, so a front-end form that uses these fields must
 include its own styling (and `InlineInfoField` stays where it was placed).
 
-The stylesheet styles `.message.info` elements in general, not only the ones these fields output, so
-other CMS messages with those classes also get the info box look.
+The stylesheet only styles elements with the module class `infofield`, which both fields render
+(3.1.0, #4). Before 3.1.0 it styled every `.message.info` in the CMS, so info messages from core and
+other modules got the info box look too. A project that relied on that for its own markup (for example
+a `LiteralField` with `class="message info"`) adds `infofield` to that markup's classes.
 
 `InlineInfoField::get_module_dir()` returns the module's directory name. It is not used by the module
 itself and is kept for code that called it.
