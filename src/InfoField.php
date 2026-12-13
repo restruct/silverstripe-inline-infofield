@@ -36,7 +36,9 @@ namespace Restruct\InfoField {
             $classes = '';
             if ( $this->extraClasses ) $classes = implode(' ', $this->extraClasses);
 
-            return "<div class=\"message info $classes\">" . $content . '</div>';
+            # infofield: the module class the stylesheet is scoped to (#4), so it styles this box and not
+            # every .message.info in the CMS
+            return "<div class=\"infofield message info $classes\">" . $content . '</div>';
         }
 
     }

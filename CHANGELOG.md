@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0 (2026-12-13)
+
+### Changed
+
+- **The stylesheet is scoped to the module's own fields** (#4). `InfoField` and `InlineInfoField`
+  now render the module class `infofield`, and every `.message` selector in
+  `client/dist/css/InlineInfoField.css` requires it. Before, the stylesheet (loaded on every CMS
+  screen) restyled every `.message.info`, including info messages from core and other modules.
+  Markup of your own that used `class="message info"` to get the info box look needs `infofield`
+  added to its classes.
+
 ## 3.0.2 (2026-10-08)
 
 ### Fixed
